@@ -1,11 +1,186 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <title>Meine Seite</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finn – Keramik, Video, Performance</title>
+<meta name="description" content="Portfolio von Finn: Keramik, Videokunst und Performance aus Leipzig.">
+<style>
+  :root {
+    --bg: #f2f3ef;        /* Porzellan */
+    --ink: #1d2326;       /* Eisenoxid-Schwarz */
+    --muted: #5d676b;
+    --accent: #2a4db0;    /* Kobaltblau, klassische Glasur */
+    --clay: #c9d6cc;      /* Seladon, Platzhalter */
+    --line: #cfd4cf;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181a; --ink: #e8eae6; --muted: #98a2a5;
+      --accent: #90a9f2; --clay: #26332d; --line: #2d3538;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 1.0625rem/1.6 var(--sans);
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.top { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  header.top strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+  nav a { margin-left: 1.25rem; color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--accent); text-decoration: underline; }
+
+  .hero { padding: 5rem 0 3.5rem; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.05;
+    letter-spacing: -0.02em; margin: 0 0 1.25rem; max-width: 15ch;
+  }
+  .hero p { max-width: 38rem; color: var(--muted); margin: 0; font-size: 1.15rem; }
+
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 1.9rem; margin: 0 0 1.25rem; }
+  section { padding: 3rem 0; }
+
+  .filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+  .filters button {
+    font: inherit; color: var(--ink); background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px; padding: .3rem 1rem;
+  }
+  .filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.75rem 1.25rem; }
+  .work { grid-column: span 2; margin: 0; }
+  .work.wide { grid-column: span 4; }
+  .work[hidden] { display: none; }
+  .thumb {
+    background: var(--clay); aspect-ratio: 4 / 5; overflow: hidden;
+    display: block; width: 100%;
+  }
+  .work.wide .thumb { aspect-ratio: 16 / 10; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .work h3 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; margin: .7rem 0 .1rem; }
+  .work p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .about { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; border-top: 1px solid var(--line); }
+  .about p { margin: 0 0 1rem; max-width: 40rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .95rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+  @media (max-width: 40rem) {
+    .grid { grid-template-columns: 1fr; }
+    .work, .work.wide { grid-column: auto; }
+    .about { grid-template-columns: 1fr; }
+    nav a { margin: 0 1rem 0 0; }
+    .hero { padding-top: 3rem; }
+  }
+</style>
 </head>
 <body>
-  <h1>Hallo Welt</h1>
-  <p>Diese Seite läuft über GitHub Pages.</p>
+
+<header class="top">
+  <div class="wrap">
+    <strong>Finn</strong>
+    <nav>
+      <a href="#arbeiten">Arbeiten</a>
+      <a href="#ueber">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Keramik, Video und Performance</h1>
+      <p>Ich arbeite in Leipzig mit Ton, Bewegtbild und dem eigenen Körper. Hier findest du eine Auswahl meiner Arbeiten.</p>
+    </div>
+
+    <section id="arbeiten">
+      <h2>Arbeiten</h2>
+      <div class="filters" role="group" aria-label="Arbeiten filtern">
+        <button type="button" data-filter="alle" aria-pressed="true">Alle</button>
+        <button type="button" data-filter="keramik" aria-pressed="false">Keramik</button>
+        <button type="button" data-filter="video" aria-pressed="false">Video</button>
+        <button type="button" data-filter="performance" aria-pressed="false">Performance</button>
+      </div>
+
+      <!-- Jede Arbeit ist ein <figure>. Kopiere einen Block, um eine weitere hinzuzufügen.
+           data-kategorie: keramik, video oder performance. Klasse "wide" macht das Bild breiter.
+           Bild: Datei in den Ordner "bilder" legen und den Namen bei src anpassen. -->
+      <div class="grid">
+        <figure class="work wide" data-kategorie="video">
+          <span class="thumb"><img src="bilder/arbeit-1.jpg" alt="Standbild aus dem Video: Titel der Arbeit" onerror="this.remove()"></span>
+          <h3>Titel der Videoarbeit</h3>
+          <p>Einkanal-Video, 8 Min., 2025</p>
+        </figure>
+        <figure class="work" data-kategorie="keramik">
+          <span class="thumb"><img src="bilder/arbeit-2.jpg" alt="Keramikobjekt: Titel der Arbeit" onerror="this.remove()"></span>
+          <h3>Titel der Keramikarbeit</h3>
+          <p>Steinzeug, glasiert, 2025</p>
+        </figure>
+        <figure class="work" data-kategorie="performance">
+          <span class="thumb"><img src="bilder/arbeit-3.jpg" alt="Foto der Performance: Titel der Arbeit" onerror="this.remove()"></span>
+          <h3>Titel der Performance</h3>
+          <p>Performance, 30 Min., Ort, 2024</p>
+        </figure>
+        <figure class="work" data-kategorie="keramik">
+          <span class="thumb"><img src="bilder/arbeit-4.jpg" alt="Keramikobjekt: Titel der Arbeit" onerror="this.remove()"></span>
+          <h3>Titel der Keramikarbeit</h3>
+          <p>Porzellan, 2024</p>
+        </figure>
+        <figure class="work wide" data-kategorie="keramik">
+          <span class="thumb"><img src="bilder/arbeit-5.jpg" alt="Ausstellungsansicht: Titel der Arbeit" onerror="this.remove()"></span>
+          <h3>Titel der Installation</h3>
+          <p>Keramik und Video, Ausstellung, Leipzig, 2026</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="ueber" class="about">
+      <h2>Über mich</h2>
+      <div>
+        <p>Hier stehen zwei, drei Sätze zu dir: Was machst du, was beschäftigt dich in deiner Arbeit, wo hast du studiert, wo hast du ausgestellt?</p>
+        <p>Ein zweiter Absatz kann auf Projekte oder das Kollektiv verweisen, in dem du arbeitest.</p>
+      </div>
+    </section>
+
+    <section id="kontakt" class="about">
+      <h2>Kontakt</h2>
+      <div>
+        <p>Für Anfragen, Ausstellungen und Kooperationen: <a href="mailto:deine@mail.de">deine@mail.de</a></p>
+        <p><a href="https://www.instagram.com/DEIN-NAME">Instagram</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Finn</span>
+    <a href="impressum.html">Impressum</a>
+  </div>
+</footer>
+
+<script>
+  // Filter für die Arbeiten
+  var buttons = document.querySelectorAll('.filters button');
+  var works = document.querySelectorAll('.work');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.dataset.filter;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      works.forEach(function (w) { w.hidden = !(f === 'alle' || w.dataset.kategorie === f); });
+    });
+  });
+</script>
 </body>
 </html>
