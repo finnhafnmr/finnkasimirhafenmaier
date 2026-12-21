@@ -21,7 +21,7 @@
   article { max-width: 52rem; }
   h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 1.25rem; }
   .info { color: var(--muted); margin: 0; }
-  .media { display: block; width: min(100%, 48rem); aspect-ratio: 16 / 9; margin: 2rem 0; border: 0; background: #000; }
+  .media { display: block; width: 100%; max-width: none; height: auto; margin: 2rem 0; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -29,7 +29,7 @@
 <main><div class="wrap"><article>
   <h1>Kasse 3</h1>
   <p class="info">Keramik und Video, Teil der Leipziger Jahresausstellung, Leipzig, 2026</p>
-  <iframe class="media" src="https://www.youtube-nocookie.com/embed/z9Xwuw-jk_A" title="Kasse 3 (Video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <img class="media" src="kasse-3.jpg" alt="Kasse 3 – Projektdokumentation">
   <p class="info">Gezeigt im Rahmen der <a href="ausstellungen.html#year-2026">Leipziger Jahresausstellung „BAR“</a>, Werkschauhalle, Leipzig.</p>
 </article></div></main>
 </body>
