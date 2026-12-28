@@ -41,6 +41,9 @@
   .gallery { width: 100%; max-width: 52rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2.5rem auto; }
   .gallery figure { margin: 0; }
   .gallery img { display: block; width: 100%; height: auto; object-fit: contain; }
+  .gallery figure.portfolio { grid-column: 1 / -1; }
+  .gallery figure.invitation { position: relative; grid-column: 1 / -1; aspect-ratio: 3216 / 2136; overflow: hidden; }
+  .gallery figure.invitation img { position: absolute; top: 50%; left: 50%; width: auto; height: 150.6%; max-width: none; transform: translate(-50%, -50%) rotate(90deg); }
   .gallery figure:first-child { grid-column: 1 / -1; }
   .gallery figure:last-child { grid-column: 1 / -1; }
   .gallery figcaption { color: var(--muted); font-size: .9rem; margin-top: .35rem; }
@@ -82,11 +85,11 @@
       <img src="home-exists-inside-me/slip.png" alt="Materialobjekt mit roten Motiven">
     </figure>
     
-        <figure>
+        <figure class="portfolio">
       <img src="home-exists-inside-me/megaaportfolio.jpg" alt="Seite aus dem Portfolio zu Home exists inside me">
     </figure>
    
-     <figure>
+     <figure class="invitation">
       <img src="home-exists-inside-me/einladung.jpg" alt="Ausstellungseinladung">
     </figure>
   </div>
