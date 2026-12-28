@@ -38,10 +38,13 @@
     font-size: clamp(2.4rem, 7vw, 5rem);
     line-height: 1.05;
   }
-  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 2rem 0 1.25rem; }
-  .gallery figure { margin: 0; }
-  .gallery img { display: block; width: 100%; height: 100%; max-height: 64rem; object-fit: contain; background: var(--ink); }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.25rem; margin: 2rem 0 1.25rem; }
+  .gallery figure { min-width: 0; margin: 0; }
+  .gallery img { display: block; width: 100%; height: clamp(20rem, 42vw, 36rem); object-fit: contain; background: var(--ink); }
   .gallery figure:first-child { grid-column: 1 / -1; }
+  .gallery figure:first-child img { height: clamp(26rem, 55vw, 48rem); }
+  .gallery figure:last-child { grid-column: 1 / -1; }
+  .gallery figure:last-child img { height: clamp(20rem, 38vw, 32rem); }
   .gallery figcaption { color: var(--muted); font-size: .9rem; margin-top: .35rem; }
   .related { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 2rem; }
   @media (max-width: 40rem) { .gallery { grid-template-columns: 1fr; } .gallery figure:first-child { grid-column: auto; } }
