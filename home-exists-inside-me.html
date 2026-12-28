@@ -38,7 +38,13 @@
     font-size: clamp(2.4rem, 7vw, 5rem);
     line-height: 1.05;
   }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 2rem 0 1.25rem; }
+  .gallery figure { margin: 0; }
+  .gallery img { display: block; width: 100%; height: 100%; max-height: 64rem; object-fit: contain; background: var(--ink); }
+  .gallery figure:first-child { grid-column: 1 / -1; }
+  .gallery figcaption { color: var(--muted); font-size: .9rem; margin-top: .35rem; }
   .related { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 2rem; }
+  @media (max-width: 40rem) { .gallery { grid-template-columns: 1fr; } .gallery figure:first-child { grid-column: auto; } }
 </style>
 </head>
 <body>
@@ -46,9 +52,42 @@
 <main><div class="wrap"><article>
   <h1>Home exists inside me</h1>
   <p class="info">Bildhauerei, 2023</p>
-  <div class="title-work" role="img" aria-label="Home exists inside me">
-    <span>Home exists inside me</span>
+  <div class="gallery">
+    <figure>
+      <img src="home-exists-inside-me/megaaportfolio.jpg" alt="Seite aus dem Portfolio zu Home exists inside me">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/installation-gesamt.png" alt="Gesamtansicht der Installation">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/diplom-performance.png" alt="Performance in der Installation">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/installationshaenge.jpg" alt="Installationsdetail mit hängenden Netzen">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/rippen-detail.png" alt="Detail der weißen Rippenskulptur">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/objekt-detail.jpg" alt="Detail eines weißen Objekts">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/gewickelter-koerper.png" alt="Gewickeltes Körperobjekt">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/einladung.jpg" alt="Ausstellungseinladung">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/performance.png" alt="Performanceansicht">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/slip.png" alt="Materialobjekt mit roten Motiven">
+    </figure>
+    <figure>
+      <img src="home-exists-inside-me/parasites-creating-me.png" alt="Detail des Projekts The parasites creating me">
+    </figure>
   </div>
+  <p><a href="home-exists-inside-me/moldp.psd" download>PSD-Datei herunterladen</a></p>
   <p class="related">Gezeigt im Rahmen der <a href="ausstellungen.html#year-2023">Diplom-Ausstellung 2023</a> in Braunschweig.</p>
 </article></div></main>
 </body>
