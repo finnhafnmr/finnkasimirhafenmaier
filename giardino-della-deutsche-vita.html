@@ -18,10 +18,14 @@
   header a { color: var(--ink); text-decoration: none; }
   header a:hover { color: var(--accent); text-decoration: underline; }
   main { min-height: 70vh; padding: 5rem 0 3.5rem; }
-  article { max-width: 52rem; }
+  article { max-width: 64rem; }
   h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 1.25rem; }
   .info { color: var(--muted); margin: 0; }
-  .placeholder { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; width: 100%; margin: 2rem 0; background: var(--ink); color: var(--bg); text-align: center; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+  .gallery figure { margin: 0; }
+  .gallery img { display: block; width: 100%; height: auto; background: var(--line); }
+  .gallery .wide { grid-column: 1 / -1; }
+  @media (max-width: 40rem) { .gallery { grid-template-columns: 1fr; } .gallery .wide { grid-column: auto; } }
 </style>
 </head>
 <body>
@@ -29,8 +33,25 @@
 <main><div class="wrap"><article>
   <h1>Giardino della deutsche Vita</h1>
   <p class="info">Keramische Installation, 2022</p>
-  <div class="placeholder" aria-label="Bildplatzhalter">
-    <span>Bild wird ergänzt</span>
+  <div class="gallery" aria-label="Bilder zur Arbeit Giardino della deutsche Vita">
+    <figure class="wide"><img src="giardino-04-cover.jpg" alt="Projektcover Giardino della deutsche Vita"></figure>
+    <figure><img src="giardino-01-monster.jpg" alt="Monster-Dose aus der Arbeit Giardino della deutsche Vita"></figure>
+    <figure><img src="giardino-02-zeichnung.jpg" alt="Farbige Zeichnung zur Installation"></figure>
+    <figure><img src="giardino-03-zeichnung-negativ.jpg" alt="Zeichnung zur Installation in Negativdarstellung"></figure>
+    <figure><img src="giardino-05-blaues-objekt.jpg" alt="Detail eines blauen Keramikobjekts"></figure>
+    <figure><img src="giardino-06-gelbe-flasche.jpg" alt="Gelb-grüne Getränkeflasche im Gras"></figure>
+    <figure><img src="giardino-07-brot.jpg" alt="Detailaufnahme eines braunen Brotobjekts"></figure>
+    <figure><img src="giardino-08-flasche.jpg" alt="Flasche auf einem grünen Pilzobjekt"></figure>
+    <figure><img src="giardino-09-hand-mit-flasche.jpg" alt="Hand hält eine Flasche an einem Pilzobjekt"></figure>
+    <figure><img src="giardino-10-schwarzes-objekt.jpg" alt="Schwarzes Objekt mit weißen Streifen"></figure>
+    <figure><img src="giardino-11-geloecherte-flasche.jpg" alt="Grünes gelochertes Gefäß"></figure>
+    <figure><img src="giardino-12-rotes-objekt.jpg" alt="Rotes Keramikobjekt mit Griff"></figure>
+    <figure><img src="giardino-13-handschuh.jpg" alt="Detail einer Hand mit Handschuh"></figure>
+    <figure><img src="giardino-14-gruppe.jpg" alt="Sitzende Gruppe im Ausstellungsumfeld"></figure>
+    <figure><img src="giardino-15-gruppenbild.jpg" alt="Gruppenbild in der Installation"></figure>
+    <figure><img src="giardino-16-skizze.jpg" alt="Skizze zur Installation"></figure>
+    <figure><img src="giardino-17-installation.jpg" alt="Installationsansicht mit bemalten Keramikobjekten"></figure>
+    <figure class="wide"><img src="giardino-18-arm-mit-tattoo.jpg" alt="Detail eines Arms mit Tätowierung und bemalten Keramikobjekten"></figure>
   </div>
 </article></div></main>
 </body>
